@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import type { ComponentProps } from "react";
+import type { ComponentProps, JSX } from "react";
 import type { ActivityChart as Chart } from "./activity-chart";
 
 /** Recharts is the heaviest dependency; load it after first paint behind a same-size skeleton. */

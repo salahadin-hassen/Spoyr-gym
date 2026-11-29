@@ -1,7 +1,8 @@
 # PULSE+
 
 A personal fitness tracking web app: a marketing landing page (`/`) and a
-frosted-glass training dashboard (`/dashboard`). Next.js 14 App Router,
+frosted-glass training dashboard (`/dashboard`). Live at
+**https://pulse.sahelyon.com**. Next.js 15 App Router (React 19),
 TypeScript (strict), Tailwind with CSS-variable design tokens, Recharts,
 Framer Motion and lucide-react.
 
@@ -28,6 +29,23 @@ npm run dev            # http://localhost:3000
 | `npm run typecheck` | `tsc --noEmit` |
 | `npm run shots` | Screenshots both pages at 1440, 1024 and 390 px into `screenshots/` and reports console errors (needs a running server on :3100) |
 | `npm run preview` / `npm run deploy` | Build for Cloudflare Workers with OpenNext and preview locally / deploy |
+
+## Deployment
+
+The site runs on Cloudflare Workers through the
+[OpenNext Cloudflare adapter](https://opennext.js.org/cloudflare), so the
+dashboard keeps server rendering and `next/image` optimisation (Cloudflare
+Images binding). Configuration lives in `wrangler.jsonc` (Worker `pulse-plus`,
+custom domain `pulse.sahelyon.com`) and `open-next.config.ts`.
+
+```bash
+npx wrangler login     # once
+npm run preview        # build and run the Worker locally in workerd
+npm run deploy         # build and deploy to pulse.sahelyon.com
+```
+
+OpenNext requires Next.js 15.5 or later, which is why the project uses Next 15
+rather than 14.
 
 ## Project structure
 
@@ -123,8 +141,12 @@ each value came from.
 
 - `tsc --noEmit`: 0 errors. `next lint`: 0 warnings. Production pages log
   no console errors at any of the three widths (`npm run shots`).
-- Lighthouse (local production build): Accessibility, Best Practices and SEO
-  score **100** on both pages. Performance was 87 (landing) and 72 (dashboard)
-  on desktop, measured on a machine running several other servers. Simulated
-  mobile throttling scaled that background load into high Total Blocking Time,
-  so measure again on the deployed URL.
+- Lighthouse on https://pulse.sahelyon.com: Accessibility, Best Practices and
+  SEO score **100** on both pages. Performance scored 82 (landing) and 67
+  (dashboard) on desktop, and about 60 on mobile. That misses the 90 target,
+  mainly because of Total Blocking Time. The runs were on a machine with
+  several other servers loading the CPU (load average about 4), which
+  simulated mobile throttling inflates, so confirm with PageSpeed Insights.
+  The next levers are moving the remaining hero animation to CSS and serving
+  the dashboard's calendar and diet plan as server components with smaller
+  client islands.
