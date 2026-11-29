@@ -2,26 +2,239 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ---------------------------------------------------------------------------
+   Design tokens. Values come from DESIGN_SPEC.md.
+   Channel triplets (r g b) are used where Tailwind needs alpha control.
+--------------------------------------------------------------------------- */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --gutter: 1rem;
+
+  /* brand blue (landing) */
+  --blue-900: 4 26 92;
+  --blue-800: 6 42 140;
+  --blue-600: 10 61 255;
+  --blue-500: 37 99 255; /* 4.9:1 behind white text */
+  --blue-300: 141 178 255;
+  --blue-100: 232 239 255;
+  --on-blue: #ffffff;
+  --paper-ink: 11 21 48;
+  --paper-ink-2: 84 89 100;
+  --on-blue-2: rgb(255 255 255 / 0.8);
+  --glass-blue: rgb(255 255 255 / 0.1);
+  --glass-blue-border: rgb(255 255 255 / 0.22);
+
+  /* dashboard accents */
+  --orange: 244 124 44;
+  --orange-soft: #fde5d3;
+  --orange-strong: 232 106 28; /* fills behind white icons: 3.2:1 */
+  --heart: 229 57 110;
+  --steps: 61 170 78;
+  --sleep: 43 89 217;
+  /* numerals in accent colour: >= 4.5:1 on the light card */
+  --orange-ink: 194 87 15;
+  --heart-ink: 200 30 85;
+  --steps-ink: 35 128 58;
+  --sleep-ink: 43 89 217;
+  /* fills behind white text/icons: identical in both themes so contrast holds */
+  --fill-green: 35 128 58;
+  --fill-red: 200 30 85;
+  --fill-blue: 43 89 217;
+
+  /* ink + surfaces */
+  --ink: 22 24 29;
+  --ink-2: 84 89 100;
+  --ink-3: 128 133 143;
+  --surface: 255 255 255;
+  --surface-2: 238 243 255;
+
+  /* glass materials */
+  --card: rgb(255 255 255 / 0.94);
+  --tile: rgb(255 255 255 / 0.12);
+  --window: rgb(255 255 255 / 0.24);
+  --window-border: rgb(255 255 255 / 0.55);
+  --panel: rgb(28 30 36 / 0.76);
+  --rail: rgb(255 255 255 / 0.3);
+  --hairline: rgb(22 24 29 / 0.08);
+  --on-panel: #ffffff;
+  --on-panel-2: rgb(255 255 255 / 0.86);
+
+  color-scheme: light;
 }
 
-@media (prefers-color-scheme: dark) {
+.dark {
+  --orange: 255 138 61;
+  --orange-soft: rgb(255 138 61 / 0.18);
+  --heart: 255 92 138;
+  --steps: 91 203 107;
+  --sleep: 110 147 255;
+  --orange-ink: 255 138 61;
+  --heart-ink: 255 112 150;
+  --steps-ink: 91 203 107;
+  --sleep-ink: 130 162 255;
+
+  --ink: 244 245 247;
+  --ink-2: 169 174 184;
+  --ink-3: 125 130 140;
+  --surface: 14 16 22;
+  --surface-2: 9 20 56;
+
+  --card: rgb(30 32 38 / 0.82);
+  --tile: rgb(255 255 255 / 0.08);
+  --window: rgb(18 20 26 / 0.5);
+  --window-border: rgb(255 255 255 / 0.14);
+  --panel: rgb(8 9 12 / 0.55);
+  --rail: rgb(18 20 26 / 0.55);
+  --hairline: rgb(255 255 255 / 0.1);
+
+  color-scheme: dark;
+}
+
+@media (min-width: 768px) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --gutter: 2rem;
   }
 }
 
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply bg-surface font-sans text-ink;
+  }
+  :focus-visible {
+    outline: 2px solid rgb(var(--blue-500));
+    outline-offset: 3px;
+  }
+  .theme-dash :focus-visible {
+    outline-color: rgb(var(--orange));
+  }
+}
+
+@layer components {
+  /* Frosted materials (recipes in DESIGN_SPEC.md §1 and §2) */
+  .glass-blue {
+    @apply border border-glass-blue-border bg-glass-blue shadow-glass backdrop-blur-glass backdrop-saturate-150;
+  }
+  .glass-window {
+    @apply border border-window-border bg-window shadow-window backdrop-blur-window backdrop-saturate-150;
+  }
+  .glass-rail {
+    @apply border border-window-border bg-rail shadow-window backdrop-blur-window backdrop-saturate-150;
+  }
+  .dash-card {
+    @apply rounded-card bg-card shadow-card transition-[transform,box-shadow] duration-300 ease-out;
+  }
+  .dash-card-lift:hover {
+    @apply -translate-y-0.5 shadow-card-hover;
+  }
+
+  /* Hero geometry (DESIGN_SPEC.md §1). The athlete is sized in em of the
+     headline so the head always lands on line two, whatever the viewport. */
+  .hero {
+    --hero-min-h: 52rem;
+    --hero-max-h: 62rem;
+    --hero-headline-pad: 1.25rem;
+    --athlete-top: 0.9em; /* just under the top of line two */
+    --athlete-h: 4.35em;
+    --athlete-ratio: 1309 / 2224;
+  }
+  .hero-headline {
+    padding-top: var(--hero-headline-pad);
+  }
+  .hero-athlete {
+    @apply text-mega;
+    margin-top: -1.05em;
+  }
+  .hero-athlete-figure {
+    height: 3.4em;
+    aspect-ratio: var(--athlete-ratio);
+    /* the cutout is cropped mid-leg; fade it out instead of showing a hard edge */
+    mask-image: linear-gradient(to bottom, #000 78%, transparent 98%);
+  }
+  .hero-left,
+  .hero-right {
+    @apply relative mx-auto mt-8 flex flex-col items-center text-center;
+  }
+  .hero-cards {
+    @apply relative mt-10 pb-10;
+  }
+
+  @media (min-width: 1280px) {
+    .hero-stage {
+      height: calc(clamp(var(--hero-min-h), 100svh, var(--hero-max-h)) - theme(spacing.nav));
+    }
+    .hero-athlete {
+      @apply absolute inset-x-0;
+      margin-top: 0;
+      top: calc(var(--hero-headline-pad) + var(--athlete-top));
+    }
+    .hero-athlete-figure {
+      height: var(--athlete-h);
+    }
+    .hero-left {
+      @apply absolute left-gutter top-[56%] m-0 items-start text-left;
+    }
+    .hero-right {
+      @apply absolute right-gutter top-[46%] m-0 items-start text-left;
+    }
+    .hero-cards {
+      @apply absolute inset-x-gutter bottom-8 m-0 p-0;
+    }
+  }
 }
 
 @layer utilities {
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
   .text-balance {
     text-wrap: balance;
   }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Activity chart: recessive grid, glow on the line (DESIGN_SPEC.md §3) */
+.activity-grid line {
+  stroke: var(--hairline);
+}
+.activity-chart .activity-line .recharts-area-curve {
+  filter: drop-shadow(0 6px 8px rgb(var(--orange) / 0.35));
+}
+
+/* KPI mini-viz animations (CSS only; disabled by the reduced-motion rule above) */
+@keyframes viz-bar-grow {
+  from {
+    transform: scaleY(0);
+  }
+}
+@keyframes viz-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+@keyframes viz-ring {
+  from {
+    stroke-dashoffset: var(--ring-from);
+  }
+}
+.viz-bar {
+  animation: viz-bar-grow 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.viz-draw {
+  stroke-dasharray: 1;
+  animation: viz-draw 1.4s ease-in-out 0.2s both;
+}
+.viz-ring {
+  animation: viz-ring 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
 }

@@ -34,3 +34,11 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# env and Cloudflare/OpenNext build output
+.env
+.env.*
+!.env.example
+.dev.vars
+.open-next/
+.wrangler/
