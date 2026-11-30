@@ -12,6 +12,7 @@ import {
   YAxis,
   type TooltipContentProps,
 } from "recharts";
+import { Segmented } from "@/components/ui/segmented";
 import { SelectMenu } from "@/components/ui/select-menu";
 import type { ActivityPoint, ActivityRange } from "@/lib/types";
 import { cn } from "@/lib/utils";
@@ -81,11 +82,16 @@ export function ActivityChart({
   defaultRange = "monthly",
   className,
   height = 196,
+  control = "menu",
+  title = "Activity tracking",
 }: {
   data: Record<ActivityRange, ActivityPoint[]>;
   defaultRange?: ActivityRange;
   className?: string;
   height?: number;
+  /** "menu" = compact dropdown (overview); "segmented" = sliding toggle (Activity page). */
+  control?: "menu" | "segmented";
+  title?: string;
 }) {
   const [range, setRange] = useState<ActivityRange>(defaultRange);
   const gradientId = useId();
@@ -103,9 +109,13 @@ export function ActivityChart({
     >
       <header className="flex items-center justify-between">
         <h2 id="activity-title" className="text-lg font-semibold text-ink">
-          Activity tracking
+          {title}
         </h2>
-        <SelectMenu label="Range" value={range} options={rangeOptions} onChange={setRange} />
+        {control === "segmented" ? (
+          <Segmented label="Range" size="sm" value={range} options={rangeOptions} onChange={setRange} />
+        ) : (
+          <SelectMenu label="Range" value={range} options={rangeOptions} onChange={setRange} />
+        )}
       </header>
       <p className="sr-only">
         {`Share of your activity goal met per ${range === "monthly" ? "month" : "day"}. Average ${avg}%. Peak ${peak.percent}% in ${peak.label}, top speed ${peak.peakSpeedKmh} km/h.`}
@@ -113,7 +123,7 @@ export function ActivityChart({
 
       <div aria-hidden className="activity-chart mt-2 text-orange" style={{ height }}>
         <ResponsiveContainer width="100%" height="100%">
-          <AreaChart key={range} data={series} margin={CHART_MARGIN}>
+          <AreaChart key={range} data={series} margin={CHART_MARGIN} accessibilityLayer={false}>
             <defs>
               <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0%" stopColor="currentColor" stopOpacity={0.22} />

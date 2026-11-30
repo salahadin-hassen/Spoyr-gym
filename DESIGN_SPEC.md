@@ -159,6 +159,14 @@ Hover    : translateY(-2px), shadow grows to 0 16px 32px -12px
 
 ---
 
+### Revision (2026-11-30): from mock-up to app shell
+The browser bar, interior backdrop and floating window above described the
+inspo's presentation frame. The shipped dashboard drops them: the page sits
+on `.dash-bg` (`--dash-base` plus faint orange, blue and green radial light),
+the rail is sticky at `top: 1.5rem`, and the dark `Panel` is a standalone
+`rounded-window` card, sticky on wide screens. Cards, tokens, type and
+accents are unchanged.
+
 ## 3. Charts (from the dataviz method)
 - **Activity**: a single series, so no legend box; the card title names it. 2 px orange
   spline with a soft area wash, recessive dashed grid, 1 axis (0–100%), one direct label

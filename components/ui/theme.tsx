@@ -19,7 +19,14 @@ const getSnapshot = (): Theme =>
 export function useTheme() {
   const theme = useSyncExternalStore(subscribe, getSnapshot, () => "light" as Theme);
   const setTheme = useCallback((next: Theme) => {
-    document.documentElement.classList.toggle("dark", next === "dark");
+    const apply = () => document.documentElement.classList.toggle("dark", next === "dark");
+    const reduce =
+      matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      document.documentElement.dataset.motion === "off";
+    // Crossfade the whole page where the View Transitions API exists.
+    const doc = document as Document & { startViewTransition?: (cb: () => void) => unknown };
+    if (doc.startViewTransition && !reduce) doc.startViewTransition(apply);
+    else apply();
     try {
       localStorage.setItem(STORAGE_KEY, next);
     } catch {

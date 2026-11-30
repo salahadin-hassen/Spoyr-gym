@@ -55,14 +55,15 @@ app/
   globals.css             design tokens (light + dark), glass recipes, hero geometry
   page.tsx                landing
   dashboard/
-    layout.tsx            backdrop, browser bar, sidebar, glass window, mobile nav
+    layout.tsx            app shell: sticky rail, tinted background, mobile tab bar, toasts
     page.tsx              overview (inspo 1)
     activity|schedule|nutrition|profile|settings/   sidebar destinations
 components/
   landing/                navbar, hero (+backdrop, cards), programs, how-it-works,
                           dashboard preview, testimonials, CTA + footer
   dashboard/              KPI cards + mini viz, activity chart, workout card, diet plan,
-                          profile panel, calendar, scheduled list, sidebar, browser bar
+                          profile panel, calendar, scheduled list, sidebar, and one
+                          component per detail page (planner, plan detail, editor…)
   ui/                     buttons, logo, count-up, theme switch, select menu, motion provider
 lib/
   types.ts                domain types the UI renders
@@ -94,6 +95,37 @@ To connect a wearable or health platform:
 3. The service module is `server-only`, so tokens and API keys never reach the
    browser. Pages are rendered dynamically, so each request gets fresh data.
 
+## Dashboard pages and interactions
+
+| Page | What you can do |
+|---|---|
+| Overview | KPI cards open their detail page; pick today's diet plan; scheduled classes open in Schedule |
+| Activity | Weekly/monthly goal chart, week summary, heart-rate zones, filterable workout log with expandable details |
+| Schedule | Pick any day for its agenda (completed, missed, booked); move a missed session; book or cancel classes |
+| Nutrition | Choose the plan, see macros, tick off meals (calorie bar updates), track water by the glass |
+| Profile | Edit measurements with validation, BMI scale, weekly goal ring, personal records |
+| Settings | Theme, animations on/off, metric/imperial units, notification switches, connect devices, reset demo data |
+
+Across every page:
+
+- **Search:** press `/` anywhere, then use the arrow keys and Enter. Results go
+  straight to a workout, class or meal plan.
+- **Notifications:** the bell opens a popover. You can mark items as read.
+- **Confirmations:** actions confirm with toasts.
+
+![Schedule](screenshots/dashboard-schedule-booked.png)
+
+Motion is CSS only on the dashboard (`globals.css`, "Motion system"):
+
+- Staggered page entrances, and an active marker that slides in the sidebar and
+  bottom nav.
+- Sliding segmented controls, spring switches, smooth expanding rows, calendar
+  month slides, and a crossfade when the theme changes (View Transitions API).
+
+It all turns off with the OS reduced-motion setting or Settings → Animations →
+Off. Bookings, meals, water, goals and preferences are kept in `localStorage`
+through `lib/use-preference.ts` until a real API replaces them.
+
 ## Design system
 
 All colours, radii, shadows, blur values and type sizes are tokens: CSS
@@ -123,8 +155,12 @@ each value came from.
   Coaching, The app, Stories, About) instead of the inspo's "Nutrition" and
   "Blog", which would have had nowhere to go. "Watch video" became "Watch the
   tour" and jumps to the how-it-works section, because there is no film to play.
-- **Browser bar.** Back, forward, reload and share work. The tab controls
-  copied from the inspo are decorative and hidden from assistive technology.
+- **A real app, not a mock-up.** The inspo frames the dashboard as a
+  visionOS window floating over a room, with fake browser chrome. That reads as
+  a product screenshot, so the live dashboard keeps the inspo's cards, glass
+  and palette but fills the browser: a sticky rail, a softly tinted background,
+  and the dark profile column as a sticky card. The landing page's preview
+  image is a real capture of it.
 - **Sidebar.** All six icons are real routes. The inspo's chart, calendar, pie,
   people and settings icons map to Activity, Schedule, Nutrition, Profile and
   Settings.

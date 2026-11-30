@@ -29,6 +29,11 @@ class MockHealthDataSource implements HealthDataSource {
       }),
     );
 
+    const workouts = mock.workoutTemplates.map(({ offset, ...w }) => ({
+      ...w,
+      date: toIsoDate(addDays(today, offset)),
+    }));
+
     return {
       profile: mock.profile,
       kpis: mock.kpis,
@@ -37,6 +42,11 @@ class MockHealthDataSource implements HealthDataSource {
       diet: mock.diet,
       trainingLog,
       scheduled,
+      workouts,
+      heartZones: mock.heartZones,
+      notifications: mock.notifications,
+      devices: mock.devices,
+      records: mock.records,
     };
   }
 }

@@ -1,4 +1,5 @@
-import { Flame, Footprints, HeartPulse, Moon, type LucideIcon } from "lucide-react";
+import { ArrowUpRight, Flame, Footprints, HeartPulse, Moon, type LucideIcon } from "lucide-react";
+import Link from "next/link";
 import { CountUp } from "@/components/ui/count-up";
 import type { KpiMetric, MetricKey } from "@/lib/types";
 import { cn, formatNumber } from "@/lib/utils";
@@ -19,20 +20,40 @@ const unitLabel: Record<MetricKey, string> = {
   sleep: "hrs/night",
 };
 
-export function KpiCard({ metric }: { metric: KpiMetric }) {
+/** Where each card leads when it is clickable. */
+export const kpiHref: Record<MetricKey, string> = {
+  calories: "/dashboard/nutrition",
+  heartRate: "/dashboard/activity",
+  steps: "/dashboard/activity",
+  sleep: "/dashboard/profile",
+};
+
+export function KpiCard({ metric, href }: { metric: KpiMetric; href?: string }) {
   const a = accent[metric.key];
   const isRing = metric.key === "steps" && metric.goal;
+  const summary = `${metric.label}: ${formatNumber(metric.value, metric.decimals)} ${unitLabel[metric.key]}${
+    metric.goal ? ` of ${formatNumber(metric.goal)} goal` : ""
+  }`;
+  const className = "dash-card dash-card-lift group flex min-h-[9rem] flex-col p-4";
 
-  return (
-    <article
-      aria-label={`${metric.label}: ${formatNumber(metric.value, metric.decimals)} ${unitLabel[metric.key]}${
-        metric.goal ? ` of ${formatNumber(metric.goal)} goal` : ""
-      }`}
-      className="dash-card dash-card-lift flex min-h-[9rem] flex-col p-4"
-    >
+  const body = (
+    <>
       <header className="flex items-center justify-between">
-        <h2 className="text-[0.9375rem] font-semibold text-ink">{metric.label}</h2>
-        <span className={cn("grid size-7 place-items-center rounded-full text-white", a.bg)}>
+        <h2 className="flex items-center gap-1 text-[0.9375rem] font-semibold text-ink">
+          {metric.label}
+          {href && (
+            <ArrowUpRight
+              aria-hidden
+              className="size-4 -translate-x-1 text-ink-2 opacity-0 transition-[opacity,transform] duration-300 group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:opacity-100"
+            />
+          )}
+        </h2>
+        <span
+          className={cn(
+            "grid size-7 place-items-center rounded-full text-white transition-transform duration-300 ease-[var(--ease-spring)] group-hover:rotate-[-8deg] group-hover:scale-110",
+            a.bg,
+          )}
+        >
           <a.Icon aria-hidden className="size-4" strokeWidth={2.25} />
         </span>
       </header>
@@ -60,6 +81,16 @@ export function KpiCard({ metric }: { metric: KpiMetric }) {
           </p>
         </>
       )}
+    </>
+  );
+
+  return href ? (
+    <Link href={href} aria-label={`${summary}. Open details`} className={cn(className, "press")}>
+      {body}
+    </Link>
+  ) : (
+    <article aria-label={summary} className={className}>
+      {body}
     </article>
   );
 }

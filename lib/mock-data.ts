@@ -1,6 +1,10 @@
 import type {
   ActivityPoint,
+  Device,
   DietPlan,
+  HeartZone,
+  Notification,
+  PersonalRecord,
   KpiMetric,
   Program,
   ScheduledSession,
@@ -9,6 +13,7 @@ import type {
   UserProfile,
   WeeklyProgress,
   WorkoutHighlight,
+  WorkoutLogEntry,
 } from "./types";
 
 /**
@@ -21,6 +26,7 @@ export const profile: UserProfile = {
   fullName: "Maya Okafor",
   handle: "@mayaruns",
   avatar: "/images/src/face-1.jpg",
+  memberSince: "2025-03-14",
   weightKg: 62,
   heightCm: 171,
   age: 29,
@@ -101,6 +107,18 @@ export const diet: DietPlan[] = [
     day: 1,
     image: "/images/bowl-berries.webp",
     imageAlt: "Bowl of fresh blueberries",
+    kcalTarget: 1850,
+    macros: [
+      { key: "protein", label: "Protein", grams: 74, target: 95 },
+      { key: "carbs", label: "Carbs", grams: 248, target: 230 },
+      { key: "fat", label: "Fat", grams: 46, target: 60 },
+    ],
+    meals: [
+      { id: "f1", time: "07:30", name: "Greek yoghurt, blueberries and honey", kcal: 380 },
+      { id: "f2", time: "10:30", name: "Banana and a handful of almonds", kcal: 260 },
+      { id: "f3", time: "13:00", name: "Mango, pineapple and cottage cheese", kcal: 520 },
+      { id: "f4", time: "19:00", name: "Baked apple with oats and cinnamon", kcal: 610 },
+    ],
   },
   {
     id: "veg",
@@ -109,6 +127,18 @@ export const diet: DietPlan[] = [
     day: 2,
     image: "/images/bowl-veg.webp",
     imageAlt: "Salad bowl with avocado, chickpeas, tomatoes and greens",
+    kcalTarget: 2050,
+    macros: [
+      { key: "protein", label: "Protein", grams: 92, target: 95 },
+      { key: "carbs", label: "Carbs", grams: 214, target: 230 },
+      { key: "fat", label: "Fat", grams: 71, target: 70 },
+    ],
+    meals: [
+      { id: "v1", time: "07:30", name: "Spinach and mushroom omelette", kcal: 420 },
+      { id: "v2", time: "12:30", name: "Chickpea, avocado and sweet potato bowl", kcal: 640 },
+      { id: "v3", time: "16:00", name: "Hummus with carrot and cucumber", kcal: 240 },
+      { id: "v4", time: "19:30", name: "Lentil and roasted vegetable stew", kcal: 690 },
+    ],
   },
   {
     id: "mixed",
@@ -117,6 +147,18 @@ export const diet: DietPlan[] = [
     day: 3,
     image: "/images/bowl-fruit.webp",
     imageAlt: "Bowl of apricots, apples and plums",
+    kcalTarget: 2200,
+    macros: [
+      { key: "protein", label: "Protein", grams: 104, target: 110 },
+      { key: "carbs", label: "Carbs", grams: 252, target: 260 },
+      { key: "fat", label: "Fat", grams: 64, target: 70 },
+    ],
+    meals: [
+      { id: "m1", time: "07:00", name: "Porridge with apricots and walnuts", kcal: 480 },
+      { id: "m2", time: "12:30", name: "Chicken, quinoa and roasted veg", kcal: 690 },
+      { id: "m3", time: "16:00", name: "Apple slices with peanut butter", kcal: 280 },
+      { id: "m4", time: "19:30", name: "Salmon, greens and plum salsa", kcal: 720 },
+    ],
   },
 ];
 
@@ -142,6 +184,8 @@ export const scheduledTemplates: (Omit<ScheduledSession, "start" | "end"> & {
     subtitle: "Full-body, 40 minutes",
     startOffset: 1,
     lengthDays: 4,
+    coach: "Daniel Reyes",
+    spotsLeft: 6,
     image: "/images/src/class-bands.jpg",
     imageAlt: "Group class working with resistance bands",
   },
@@ -152,6 +196,8 @@ export const scheduledTemplates: (Omit<ScheduledSession, "start" | "end"> & {
     subtitle: "6 × 400 m at 5K pace",
     startOffset: 3,
     lengthDays: 3,
+    coach: "Amara Lewis",
+    spotsLeft: 2,
     image: "/images/src/class-lunge.jpg",
     imageAlt: "Indoor class doing lunges",
   },
@@ -162,6 +208,8 @@ export const scheduledTemplates: (Omit<ScheduledSession, "start" | "end"> & {
     subtitle: "Shoulders and hips, 30 minutes",
     startOffset: 6,
     lengthDays: 2,
+    coach: "Daniel Reyes",
+    spotsLeft: 9,
     image: "/images/src/class-dumbbell.jpg",
     imageAlt: "Women training with light dumbbells in a studio",
   },
@@ -248,4 +296,43 @@ export const testimonials: Testimonial[] = [
     detail: "Member since March",
     avatar: "/images/src/face-1.jpg",
   },
+];
+
+/* Dashboard detail pages --------------------------------------------------- */
+
+/** Day offsets match the "completed" entries in trainingLogOffsets, plus today's run. */
+export const workoutTemplates: (Omit<WorkoutLogEntry, "date"> & { offset: number })[] = [
+  { id: "w0", offset: 0, type: "run", title: "Resistance band run", durationMin: 64, distanceKm: 12, avgHr: 148, kcal: 742, note: "Kept the band on for the first 3 km. Legs felt fresh." },
+  { id: "w1", offset: -1, type: "strength", title: "Lower body strength", durationMin: 48, avgHr: 122, kcal: 386, note: "Deadlift 3 × 5 at 70 kg. Coach asked for a slower lowering phase." },
+  { id: "w2", offset: -4, type: "run", title: "Tempo run", durationMin: 41, distanceKm: 8.2, avgHr: 162, kcal: 498, note: "Two 10-minute blocks at threshold pace." },
+  { id: "w3", offset: -6, type: "mobility", title: "Hips and shoulders flow", durationMin: 30, avgHr: 96, kcal: 118, note: "Tight left hip, eased off by the end." },
+  { id: "w4", offset: -10, type: "run", title: "Long easy run", durationMin: 92, distanceKm: 15.6, avgHr: 139, kcal: 1012, note: "Conversational pace throughout. New longest run this block." },
+  { id: "w5", offset: -12, type: "strength", title: "Upper body and core", durationMin: 45, avgHr: 118, kcal: 342, note: "Added a third set of pull-ups." },
+];
+
+export const heartZones: HeartZone[] = [
+  { zone: 1, label: "Recovery", range: "< 114 bpm", minutes: 46 },
+  { zone: 2, label: "Endurance", range: "114–133 bpm", minutes: 128 },
+  { zone: 3, label: "Tempo", range: "134–152 bpm", minutes: 74 },
+  { zone: 4, label: "Threshold", range: "153–171 bpm", minutes: 38 },
+  { zone: 5, label: "Maximum", range: "> 171 bpm", minutes: 9 },
+];
+
+export const notifications: Notification[] = [
+  { id: "n1", title: "Daniel left a note on your tempo run", body: "Great pacing. Hold the same effort on Thursday.", ago: "12 min ago", href: "/dashboard/activity" },
+  { id: "n2", title: "Resistance band circuit starts tomorrow", body: "Bring a light band. The session runs for 40 minutes.", ago: "2 h ago", href: "/dashboard/schedule" },
+  { id: "n3", title: "You hit 5 of 6 sessions last week", body: "One more session this week to reach your goal.", ago: "Yesterday", href: "/dashboard/profile" },
+];
+
+export const devices: Device[] = [
+  { id: "watch", name: "Running watch", detail: "Heart rate, GPS, sleep", connected: true },
+  { id: "scale", name: "Smart scale", detail: "Weight and body composition", connected: true },
+  { id: "phone", name: "Phone health app", detail: "Steps and active minutes", connected: false },
+];
+
+export const records: PersonalRecord[] = [
+  { id: "r1", label: "5 km", value: "24:12", date: "2026-10-18" },
+  { id: "r2", label: "10 km", value: "51:40", date: "2026-09-27" },
+  { id: "r3", label: "Longest run", value: "15.6 km", date: "2026-11-19" },
+  { id: "r4", label: "Deadlift", value: "80 kg", date: "2026-11-02" },
 ];

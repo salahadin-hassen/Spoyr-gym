@@ -1,7 +1,7 @@
 import { ActivityChart } from "@/components/dashboard/activity-chart-lazy";
 import { Calendar } from "@/components/dashboard/calendar";
 import { DietPlan } from "@/components/dashboard/diet-plan";
-import { KpiCard } from "@/components/dashboard/kpi-card";
+import { KpiCard, kpiHref } from "@/components/dashboard/kpi-card";
 import { PageHeader } from "@/components/dashboard/page-header";
 import { Panel } from "@/components/dashboard/panel";
 import { BodyStats, ProfileHeader } from "@/components/dashboard/profile-panel";
@@ -17,8 +17,8 @@ export default async function DashboardPage() {
   const data = await getDashboardData(now);
 
   return (
-    <div className="grid xl:grid-cols-dash">
-      <div className="flex min-w-0 flex-col gap-4 p-4 sm:p-window">
+    <div className="grid gap-6 xl:grid-cols-dash">
+      <div className="stagger flex min-w-0 flex-col gap-5">
         <PageHeader
           title={
             <>
@@ -27,11 +27,12 @@ export default async function DashboardPage() {
             </>
           }
           subtitle="Your training week at a glance."
+          notifications={data.notifications}
         />
 
-        <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+        <div className="stagger grid grid-cols-2 gap-4 lg:grid-cols-4">
           {data.kpis.map((k) => (
-            <KpiCard key={k.key} metric={k} />
+            <KpiCard key={k.key} metric={k} href={kpiHref[k.key]} />
           ))}
         </div>
 
@@ -43,8 +44,8 @@ export default async function DashboardPage() {
         <DietPlan plans={data.diet} />
       </div>
 
-      <Panel label="Your profile and schedule" className="md:grid md:grid-cols-2 md:items-start xl:flex">
-        <div className="flex flex-col gap-4">
+      <Panel label="Your profile and schedule" className="animate-rise md:grid md:grid-cols-2 md:items-start xl:sticky xl:top-6 xl:flex xl:self-start">
+        <div className="stagger flex flex-col gap-4">
           <ProfileHeader profile={data.profile} />
           <BodyStats profile={data.profile} />
           <Calendar log={data.trainingLog} todayIso={toIsoDate(now)} />

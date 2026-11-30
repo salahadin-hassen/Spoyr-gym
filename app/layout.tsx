@@ -24,7 +24,7 @@ export const viewport: Viewport = {
 };
 
 /** Applies the saved theme before first paint so there is no flash. */
-const themeScript = `(function(){try{var t=localStorage.getItem('pulse-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.classList.add('dark')}}catch(e){}})()`;
+const themeScript = `(function(){try{var d=document.documentElement,t=localStorage.getItem('pulse-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches)){d.classList.add('dark')}if(localStorage.getItem('pulse-pref:motion')==='"off"'){d.dataset.motion='off'}}catch(e){}})()`;
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (

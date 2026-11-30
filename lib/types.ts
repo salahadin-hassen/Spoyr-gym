@@ -36,6 +36,20 @@ export interface WorkoutHighlight {
   imageAlt: string;
 }
 
+export interface Macro {
+  key: "protein" | "carbs" | "fat";
+  label: string;
+  grams: number;
+  target: number;
+}
+
+export interface Meal {
+  id: string;
+  time: string; // "07:30"
+  name: string;
+  kcal: number;
+}
+
 export interface DietPlan {
   id: string;
   title: string;
@@ -43,6 +57,52 @@ export interface DietPlan {
   day: number;
   image: string;
   imageAlt: string;
+  kcalTarget: number;
+  macros: Macro[];
+  meals: Meal[];
+}
+
+export type WorkoutType = "run" | "strength" | "mobility";
+
+export interface WorkoutLogEntry {
+  id: string;
+  type: WorkoutType;
+  title: string;
+  date: string; // ISO date
+  durationMin: number;
+  distanceKm?: number;
+  avgHr: number;
+  kcal: number;
+  note: string;
+}
+
+export interface HeartZone {
+  zone: number; // 1–5
+  label: string;
+  range: string; // "114–133 bpm"
+  minutes: number;
+}
+
+export interface Notification {
+  id: string;
+  title: string;
+  body: string;
+  ago: string;
+  href: string;
+}
+
+export interface Device {
+  id: string;
+  name: string;
+  detail: string;
+  connected: boolean;
+}
+
+export interface PersonalRecord {
+  id: string;
+  label: string;
+  value: string;
+  date: string; // ISO date
 }
 
 export interface UserProfile {
@@ -50,6 +110,7 @@ export interface UserProfile {
   fullName: string;
   handle: string;
   avatar: string;
+  memberSince: string; // ISO date
   weightKg: number;
   heightCm: number;
   age: number;
@@ -67,6 +128,9 @@ export interface ScheduledSession {
   subtitle: string;
   start: string; // ISO date
   end: string; // ISO date
+  coach: string;
+  /** Places left before booking, excluding this member. */
+  spotsLeft: number;
   image: string;
   imageAlt: string;
 }
@@ -79,6 +143,11 @@ export interface DashboardData {
   diet: DietPlan[];
   trainingLog: TrainingLog;
   scheduled: ScheduledSession[];
+  workouts: WorkoutLogEntry[];
+  heartZones: HeartZone[];
+  notifications: Notification[];
+  devices: Device[];
+  records: PersonalRecord[];
 }
 
 /* Landing page content ---------------------------------------------------- */

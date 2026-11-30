@@ -10,12 +10,6 @@ import { landingContent as c } from "@/lib/services/content";
 export default function LandingPage() {
   return (
     <MotionProvider>
-      <a
-        href="#main"
-        className="sr-only z-50 rounded-full bg-white px-4 py-2 text-blue-800 focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
-      >
-        Skip to content
-      </a>
       <Hero
         progress={c.weeklyProgress}
         trainer={c.trainer}
@@ -24,7 +18,7 @@ export default function LandingPage() {
       />
       <main id="main">
         <Programs programs={c.programs} />
-        <HowItWorks />
+        <HowItWorks trainer={c.trainer} progress={c.weeklyProgress} />
         <DashboardPreview />
         <Testimonials items={c.testimonials} />
         <CtaBand />

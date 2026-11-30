@@ -13,7 +13,7 @@ const points = [
 
 export function DashboardPreview() {
   return (
-    <section id="app" aria-labelledby="app-title" className="bg-surface py-24 lg:py-32">
+    <section id="app" aria-labelledby="app-title" className="overflow-x-clip bg-surface py-24 lg:py-32">
       <div className="mx-auto grid max-w-shell items-center gap-14 px-gutter lg:grid-cols-[minmax(0,26rem)_minmax(0,1fr)]">
         <div>
           <SectionHeading

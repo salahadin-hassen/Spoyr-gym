@@ -1,31 +1,25 @@
 import type { Metadata } from "next";
-import { Backdrop } from "@/components/dashboard/backdrop";
-import { BrowserBar } from "@/components/dashboard/browser-bar";
 import { MobileNav, Sidebar } from "@/components/dashboard/sidebar";
+import { ToastProvider } from "@/components/ui/toast";
 
 export const metadata: Metadata = { title: "Dashboard" };
 
+/**
+ * App shell: a sticky glass rail on the left and the page filling the rest of
+ * the browser, over a softly tinted background. Phones get a bottom tab bar.
+ */
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="theme-dash relative min-h-svh px-3 pb-28 pt-3 md:px-gutter md:pb-8 md:pt-4">
-      <Backdrop />
-      <a
-        href="#dash-main"
-        className="sr-only z-50 rounded-full bg-white px-4 py-2 text-ink focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
-      >
-        Skip to content
-      </a>
-      <BrowserBar />
-      <div className="mx-auto mt-4 flex max-w-[90rem] gap-6">
-        <Sidebar />
-        <main
-          id="dash-main"
-          className="glass-window min-w-0 flex-1 overflow-hidden rounded-window"
-        >
-          {children}
-        </main>
+    <ToastProvider>
+      <div className="theme-dash dash-bg min-h-svh">
+        <div className="mx-auto flex max-w-[100rem] gap-6 px-3 pb-28 pt-4 md:px-6 md:pb-8 md:pt-6">
+          <Sidebar />
+          <main id="dash-main" className="min-w-0 flex-1">
+            {children}
+          </main>
+        </div>
+        <MobileNav />
       </div>
-      <MobileNav />
-    </div>
+    </ToastProvider>
   );
 }
