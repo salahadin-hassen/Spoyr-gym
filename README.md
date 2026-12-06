@@ -1,8 +1,9 @@
 # PULSE+
 
+**Live:** [pulse.sahelyon.com](https://pulse.sahelyon.com)
+
 A personal fitness tracking web app: a marketing landing page (`/`) and a
-frosted-glass training dashboard (`/dashboard`). Live at
-**https://pulse.sahelyon.com**. Next.js 15 App Router (React 19),
+frosted-glass training dashboard (`/dashboard`). Next.js 15 App Router (React 19),
 TypeScript (strict), Tailwind with CSS-variable design tokens, Recharts,
 Framer Motion and lucide-react.
 
